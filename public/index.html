@@ -132,11 +132,10 @@
           <h3><a class="name" href="https://github.com/nathsys/sunsnake" rel="noopener noreferrer">Sunsnake</a> <span class="dim">no_std chess engine</span></h3>
           <span class="when">Dec 2026 – present</span>
         </div>
-        <p class="tags">Rust · no_std · Cortex-M4 · UCI · Proxmox</p>
+        <p class="tags">Rust · no_std · Cortex-M4 · UCI</p>
         <ul>
           <li>Wrote a UCI chess engine in no_std, allocation-free Rust; the same engine crate builds for desktop and for an STM32F411 (Cortex-M4, 128 KB RAM), with I/O and timing behind a small host trait</li>
-          <li>Implemented alpha-beta search with iterative deepening, quiescence search, MVV-LVA and hash-move ordering, a transposition table with mate-score handling, repetition and 50-move draws, and a tapered PeSTO evaluation; the transposition table cut nodes searched at depth 7 from 5.2M to 0.85M</li>
-          <li>Runs as a lichess bot on a Proxmox homelab container that automatically tests, builds and deploys new versions, holding back builds while a game is in progress</li>
+          <li>Implemented alpha-beta search with iterative deepening, quiescence search, a transposition table, null-move pruning, killer moves and a tapered PeSTO evaluation</li>
         </ul>
         <p class="play"><a class="button" href="https://lichess.org/@/sunsnake-engine" rel="noopener noreferrer"><span aria-hidden="true">♞</span> Play it on lichess</a></p>
       </article>
