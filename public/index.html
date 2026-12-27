@@ -132,13 +132,14 @@
           <h3><a class="name" href="https://github.com/nathsys/sunsnake" rel="noopener noreferrer">Sunsnake</a> <span class="dim">no_std chess engine</span></h3>
           <span class="when">Dec 2026 – present</span>
         </div>
-        <p class="tags">Rust · no_std · Cortex-M4 · UCI · NNUE</p>
+        <p class="tags">Rust · no_std · Cortex-M4 · WebAssembly · NNUE</p>
         <ul>
-          <li>Wrote a UCI chess engine in no_std, allocation-free Rust; the same engine crate builds for desktop and for an STM32F411 (Cortex-M4, 128 KB RAM), with I/O and timing behind a small host trait</li>
-          <li>Replaced the hand-tuned evaluation with an NNUE, a (768 → 128)×2 → 1 network: wrote a multithreaded self-play data generator, trained the network on a GPU with bullet, and implemented quantized i16 inference with incrementally updated accumulators; the hand-written evaluation stays available behind a cargo feature</li>
-          <li>Implemented principal variation search with iterative deepening, quiescence search, a transposition table, null-move pruning, late move reductions and pruning, SEE-based capture ordering and pruning, and killer and history move ordering</li>
+          <li>Wrote a UCI chess engine in no_std, allocation-free Rust; the same engine crate runs on desktop, in the browser and on an STM32F411 (Cortex-M4, 128 KB RAM), with I/O and timing behind a small host trait</li>
+          <li>On the STM32F411 at 100 MHz it won 17, drew 2 and lost 1 of 20 games against Stockfish limited to 2600 Elo; DSP assembly made it 1.9x faster</li>
+          <li>Evaluates positions with a neural network (NNUE) trained with bullet on 986 million positions from its own self-play games, using quantized inference with incrementally updated accumulators</li>
+          <li>Principal variation search with late move reductions and null-move and SEE pruning, on one or more threads; rated about 2650 in blitz as a Lichess bot</li>
         </ul>
-        <p class="play"><a class="button" href="https://lichess.org/@/sunsnake-engine" rel="noopener noreferrer"><span aria-hidden="true">♞</span> Play it on lichess</a></p>
+        <p class="play"><a class="button" href="/sunsnake/"><span aria-hidden="true">♞</span> Play it in your browser</a> <a class="button" href="https://lichess.org/@/sunsnake-engine" rel="noopener noreferrer">Play it on lichess <span class="rating">2672 blitz</span></a></p>
       </article>
       <article class="entry">
         <div class="head">
