@@ -129,17 +129,18 @@
       <h2 id="projects">Projects</h2>
       <article class="entry">
         <div class="head">
-          <h3><a class="name" href="https://github.com/nathsys/sunsnake" rel="noopener noreferrer">Sunsnake</a> <span class="dim">no_std chess engine</span></h3>
+          <h3><a class="name" href="https://github.com/nathsys/sunsnake" rel="noopener noreferrer">Sunsnake</a> <span class="dim">chess engine for microcontrollers and PC</span></h3>
           <span class="when">Dec 2026 – present</span>
         </div>
-        <p class="tags">Rust · no_std · Cortex-M4 · WebAssembly · NNUE</p>
+        <p class="tags">Rust · no_std · Cortex-M0+/M4/M7 · Assembly · WebAssembly · NNUE</p>
         <ul>
-          <li>Wrote a UCI chess engine in no_std, allocation-free Rust; the same engine crate runs on desktop, in the browser and on an STM32F411 (Cortex-M4, 128 KB RAM), with I/O and timing behind a small host trait</li>
-          <li>On the STM32F411 at 100 MHz it won 17, drew 2 and lost 1 of 20 games against Stockfish limited to 2600 Elo; DSP assembly made it 1.9x faster</li>
-          <li>Evaluates positions with a neural network (NNUE) trained with bullet on 986 million positions from its own self-play games, using quantized inference with incrementally updated accumulators</li>
-          <li>Principal variation search with late move reductions and null-move and SEE pruning, on one or more threads; rated about 2650 in blitz as a Lichess bot</li>
+          <li>Wrote a UCI chess engine in no_std, allocation-free Rust; the same engine crate runs on desktop, in the browser and on three boards: a NUCLEO-F411RE (Cortex-M4), a Raspberry Pi Pico (Cortex-M0+) and a Teensy 4.0 (Cortex-M7)</li>
+          <li>About 2900 Elo on the Nucleo and the Pico and 3100 on the Teensy, on Stockfish's scale and estimated from simulated games; the real Nucleo won 17, drew 2 and lost 1 of 20 games against Stockfish limited to 2600 Elo</li>
+          <li>Assembly for the neural network made it 1.9x faster on the Nucleo; running code from RAM, caching weights, faster flash reads and a higher clock made it 20x faster on the Pico</li>
+          <li>Evaluates positions with a neural network (NNUE) trained with bullet on 1.5 billion positions from its own self-play games, using quantized inference with incrementally updated accumulators</li>
+          <li>Principal variation search with late move reductions and null-move and SEE pruning, on one or more threads; the desktop version and the Teensy play on Lichess as bots</li>
         </ul>
-        <p class="play"><a class="button" href="/sunsnake/"><span aria-hidden="true">♞</span> Play it in your browser</a> <a class="button" href="https://lichess.org/@/sunsnake-engine" rel="noopener noreferrer">Play it on lichess <span class="rating">2672 blitz</span></a></p>
+        <p class="play"><a class="button" href="/sunsnake/"><span aria-hidden="true">♞</span> Play it in your browser</a> <a class="button" href="https://lichess.org/@/sunsnake-engine" rel="noopener noreferrer">Play it on lichess <span class="rating">2771 blitz</span></a> <a class="button" href="https://lichess.org/@/sunsnake-teensy" rel="noopener noreferrer">Play the Teensy</a></p>
       </article>
       <article class="entry">
         <div class="head">
@@ -197,7 +198,7 @@
       <h2 id="skills">Skills</h2>
       <dl class="skills">
         <dt>Languages</dt><dd>Rust, C, C++, Python, Java</dd>
-        <dt>Embedded &amp; hardware</dt><dd>ARM Cortex-M (STM32), RISC-V, FPGA (Artix-7), UART, ChipWhisperer</dd>
+        <dt>Embedded &amp; hardware</dt><dd>ARM Cortex-M (STM32, RP2040), RISC-V, FPGA (Artix-7), UART, ChipWhisperer</dd>
         <dt>Security &amp; analysis</dt><dd>Side-channel analysis (TVLA, SNR, CPA), power-trace capture</dd>
         <dt>Developer tools</dt><dd>Git, CMake, Linux, Cargo, probe-rs</dd>
       </dl>
