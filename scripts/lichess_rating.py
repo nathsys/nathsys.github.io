@@ -2,7 +2,8 @@
 """Writes the bot's current blitz rating into the page.
 
 Run by the Pages workflow before publishing, like github_stats.py. If the API
-can't be reached, the rating committed last time is published instead.
+can't be reached, the rating committed last time is published instead. The
+rating comes from the Sunsnake site, which asks Lichess for it every hour.
 
 Usage: python3 scripts/lichess_rating.py public/index.html
 """
@@ -11,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-URL = "https://lichess.org/api/user/sunsnake-engine"
+URL = "https://nathsys.dev/sunsnake/ratings.json"
 RATING = re.compile(r'(<span class="rating">)\d+( blitz</span>)')
 
 
@@ -19,7 +20,7 @@ def main(page):
     try:
         req = urllib.request.Request(URL, headers={"User-Agent": "site-stats"})
         with urllib.request.urlopen(req, timeout=20) as resp:
-            rating = int(json.load(resp)["perfs"]["blitz"]["rating"])
+            rating = int(json.load(resp)["engine"])
     except Exception as e:  # keep the committed rating rather than failing the deploy
         print(f"::warning::lichess_rating: keeping the previous rating ({e})")
         return
